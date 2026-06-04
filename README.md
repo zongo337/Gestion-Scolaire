@@ -72,7 +72,7 @@ Suivi financier (inscriptions, paiements, impayés) et pédagogique (notes, moye
 
 | Nom complet |
 |---|---|
-| **[SAVADOGO MUSSOUNA]**
+| **[SAWADOGO MUSSOUNA]**
 | **[ZONGO MOUMOUNI]**
 
 ---
