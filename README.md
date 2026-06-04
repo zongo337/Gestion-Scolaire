@@ -217,7 +217,7 @@ Après php artisan db:seed :
 
 | Rôle | Email | Mot de passe |
 |---|---|---|
-| Administrateur | admin@ecole.bf | password |
+| Administrateur | admin@ecole.bf | admin123 |
 
 Les comptes enseignants se créent depuis : Configuration > Enseignants > Ajouter
 
