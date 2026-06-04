@@ -70,10 +70,10 @@ Suivi financier (inscriptions, paiements, impayés) et pédagogique (notes, moye
 
 ## Membres du groupe
 
-| Nom complet | Rôle |
+| Nom complet |
 |---|---|
-| **[SAVADOGO MUSSOUNA]** 
-| **[ZONGO MOUMOUNI]** 
+| **[SAVADOGO MUSSOUNA]**
+| **[ZONGO MOUMOUNI]**
 
 ---
 
