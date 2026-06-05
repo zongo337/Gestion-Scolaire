@@ -94,29 +94,35 @@ class EleveController extends Controller
      * Update the specified resource in storage.
      */
     public function update(Request $request, Eleve $eleve)
-    {
-        $sata = $request->validate([
-            'nom'              => 'required|string|max:100',
-            'prenom'           => 'required|string|max:100',
-            'date_naissance'   => 'required|date',
-            'sexe'             => 'required|in:M,F',
-            'nom_parent'       => 'required|string|max:100',
-            'telephone_parent' => 'required|string|max:20',
-            'classe_id'        => 'required|exists:classes,id',
-            'photo'            => 'nullable|image|max:2048',
+{
+    // Validation des données
+    $validated = $request->validate([
+        'nom'              => 'required|string|max:100',
+        'prenom'           => 'required|string|max:100',
+        'date_naissance'   => 'required|date',
+        'sexe'             => 'required|in:M,F',
+        'nom_parent'       => 'required|string|max:100',
+        'telephone_parent' => 'required|string|max:20',
+        'classe_id'        => 'required|exists:classes,id',
+        'photo'            => 'nullable|image|max:2048',
+    ]);
 
-        ]);
-
-        if ($request->hasFile('photo')){
-            if ($eleve->photo)
-                Storage::disk('public')->delete($eleve->photo);
-            $data['photo'] = $request->file('photo')->store('photos', 'public');
+    // Gérer la photo si une nouvelle est uploadée
+    if ($request->hasFile('photo')) {
+        // Supprimer l'ancienne photo si elle existe
+        if ($eleve->photo) {
+            Storage::disk('public')->delete($eleve->photo);
         }
-
-        $eleve->update($data);
-
-        return redirect()->route('eleves.index')->with('success', 'Élève mis à jour avec succès.');
+        // Sauvegarder la nouvelle photo
+        $validated['photo'] = $request->file('photo')->store('photos', 'public');
     }
+
+    // Mettre à jour l'élève
+    $eleve->update($validated);
+
+    return redirect()->route('eleves.index')
+           ->with('success', 'Élève mis à jour avec succès.');
+}
 
     /**
      * Remove the specified resource from storage.
