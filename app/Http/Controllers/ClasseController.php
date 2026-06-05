@@ -36,7 +36,7 @@ class ClasseController extends Controller
         ]);
 
         Classe::create($data);
-        return redirect()->route('$classes.index')->with('success', 'Classe créée avec succès.');
+        return redirect()->route('classes.index')->with('success', 'Classe créée avec succès.');
     }
 
     /**
